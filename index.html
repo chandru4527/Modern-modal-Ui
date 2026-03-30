@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Modal</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body class="h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300">
+
+    <div class="flex flex-col">
+        <!-- Open Button -->
+    <button onclick="openModal()"
+        class="px-5 py-2 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition">
+        Open Modal
+    </button>
+    <footer class="text-center mt-5 text-sm font-bold">
+            Made with ❤️ using JavaScript, TailwindCSS
+        </footer>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay"
+        class="fixed inset-0 hidden items-center justify-center bg-black/50 backdrop-blur-sm transition-all duration-300">
+
+        <!-- Modal -->
+        <div id="modal"
+            class="w-[90%] max-w-sm bg-white p-6 scale-75 opacity-0 rounded-2xl shadow-2xl transform transition-all duration-300 ease-out">
+
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-lg font-semibold text-gray-800">Welcome 👋</h1>
+                <i class="ri-close-line text-2xl cursor-pointer text-gray-500 hover:text-red-500"
+                    onclick="closeModal()"></i>
+            </div>
+
+            <!-- Body -->
+            <div class="text-gray-600 text-sm space-y-2">
+                <p>Hello user 👋</p>
+                <p>This is a modern animated modal.</p>
+                <p>You can close it by clicking outside too.</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="closeModal()"
+                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    Cancel
+                </button>
+                <button
+                    class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                    Confirm
+                </button>
+                
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("modal");
+        const overlay = document.getElementById("overlay");
+
+        function openModal() {
+            overlay.classList.remove("hidden");
+            overlay.classList.add("flex");
+
+            setTimeout(() => {
+                modal.classList.remove("scale-75", "opacity-0");
+                modal.classList.add("scale-100", "opacity-100");
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.remove("scale-100", "opacity-100");
+            modal.classList.add("scale-75", "opacity-0");
+
+            setTimeout(() => {
+                overlay.classList.add("hidden");
+                overlay.classList.remove("flex");
+            }, 300);
+        }
+
+        // Close when clicking outside
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
